@@ -20,7 +20,7 @@ type CarDetail = {
 export const Route = createFileRoute("/carros/$id")({
   component: CarDetailPage,
   errorComponent: ({ error }) => (
-    <div className="flex min-h-screen items-center justify-center"><p>{error.message}</p></div>
+    <div className="flex min-h-screen items-center justify-center"><p>{error instanceof Error ? error.message : "Erro"}</p></div>
   ),
   notFoundComponent: () => (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4">

@@ -9,54 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as SobreRouteImport } from './routes/sobre'
-import { Route as MensalRouteImport } from './routes/mensal'
-import { Route as FrotaRouteImport } from './routes/frota'
-import { Route as DiariaRouteImport } from './routes/diaria'
-import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
-import { Route as AssinaturaRouteImport } from './routes/assinatura'
-import { Route as AplicativoRouteImport } from './routes/aplicativo'
-import { Route as Adm_loginRouteImport } from './routes/adm_login'
-import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as CarrosIdRouteImport } from './routes/carros.$id'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as Adm_loginRouteImport } from './routes/adm_login'
+import { Route as AplicativoRouteImport } from './routes/aplicativo'
+import { Route as AssinaturaRouteImport } from './routes/assinatura'
+import { Route as ComoFuncionaRouteImport } from './routes/como-funciona'
+import { Route as DiariaRouteImport } from './routes/diaria'
+import { Route as FrotaRouteImport } from './routes/frota'
+import { Route as MensalRouteImport } from './routes/mensal'
+import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
-import { Route as AuthenticatedAdminPropostasRouteImport } from './routes/_authenticated/admin_.propostas'
+import { Route as CarrosIdRouteImport } from './routes/carros.$id'
 import { Route as AuthenticatedAdminCidadesRouteImport } from './routes/_authenticated/admin_.cidades'
+import { Route as AuthenticatedAdminPropostasRouteImport } from './routes/_authenticated/admin_.propostas'
 
-const SobreRoute = SobreRouteImport.update({
-  id: '/sobre',
-  path: '/sobre',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const MensalRoute = MensalRouteImport.update({
-  id: '/mensal',
-  path: '/mensal',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FrotaRoute = FrotaRouteImport.update({
-  id: '/frota',
-  path: '/frota',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DiariaRoute = DiariaRouteImport.update({
-  id: '/diaria',
-  path: '/diaria',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ComoFuncionaRoute = ComoFuncionaRouteImport.update({
-  id: '/como-funciona',
-  path: '/como-funciona',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AssinaturaRoute = AssinaturaRouteImport.update({
-  id: '/assinatura',
-  path: '/assinatura',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const AplicativoRoute = AplicativoRouteImport.update({
-  id: '/aplicativo',
-  path: '/aplicativo',
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Adm_loginRoute = Adm_loginRouteImport.update({
@@ -64,18 +38,39 @@ const Adm_loginRoute = Adm_loginRouteImport.update({
   path: '/adm_login',
   getParentRoute: () => rootRouteImport,
 } as any)
-const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
-  id: '/_authenticated',
+const AplicativoRoute = AplicativoRouteImport.update({
+  id: '/aplicativo',
+  path: '/aplicativo',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const AssinaturaRoute = AssinaturaRouteImport.update({
+  id: '/assinatura',
+  path: '/assinatura',
   getParentRoute: () => rootRouteImport,
 } as any)
-const CarrosIdRoute = CarrosIdRouteImport.update({
-  id: '/carros/$id',
-  path: '/carros/$id',
+const ComoFuncionaRoute = ComoFuncionaRouteImport.update({
+  id: '/como-funciona',
+  path: '/como-funciona',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiariaRoute = DiariaRouteImport.update({
+  id: '/diaria',
+  path: '/diaria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FrotaRoute = FrotaRouteImport.update({
+  id: '/frota',
+  path: '/frota',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MensalRoute = MensalRouteImport.update({
+  id: '/mensal',
+  path: '/mensal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
@@ -83,16 +78,21 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
-const AuthenticatedAdminPropostasRoute =
-  AuthenticatedAdminPropostasRouteImport.update({
-    id: '/admin_/propostas',
-    path: '/admin/propostas',
-    getParentRoute: () => AuthenticatedRouteRoute,
-  } as any)
+const CarrosIdRoute = CarrosIdRouteImport.update({
+  id: '/carros/$id',
+  path: '/carros/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminCidadesRoute =
   AuthenticatedAdminCidadesRouteImport.update({
     id: '/admin_/cidades',
     path: '/admin/cidades',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAdminPropostasRoute =
+  AuthenticatedAdminPropostasRouteImport.update({
+    id: '/admin_/propostas',
+    path: '/admin/propostas',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 
@@ -208,60 +208,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/sobre': {
-      id: '/sobre'
-      path: '/sobre'
-      fullPath: '/sobre'
-      preLoaderRoute: typeof SobreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mensal': {
-      id: '/mensal'
-      path: '/mensal'
-      fullPath: '/mensal'
-      preLoaderRoute: typeof MensalRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/frota': {
-      id: '/frota'
-      path: '/frota'
-      fullPath: '/frota'
-      preLoaderRoute: typeof FrotaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/diaria': {
-      id: '/diaria'
-      path: '/diaria'
-      fullPath: '/diaria'
-      preLoaderRoute: typeof DiariaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/como-funciona': {
-      id: '/como-funciona'
-      path: '/como-funciona'
-      fullPath: '/como-funciona'
-      preLoaderRoute: typeof ComoFuncionaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/assinatura': {
-      id: '/assinatura'
-      path: '/assinatura'
-      fullPath: '/assinatura'
-      preLoaderRoute: typeof AssinaturaRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/aplicativo': {
-      id: '/aplicativo'
-      path: '/aplicativo'
-      fullPath: '/aplicativo'
-      preLoaderRoute: typeof AplicativoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/adm_login': {
-      id: '/adm_login'
-      path: '/adm_login'
-      fullPath: '/adm_login'
-      preLoaderRoute: typeof Adm_loginRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated': {
@@ -271,18 +222,60 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/adm_login': {
+      id: '/adm_login'
+      path: '/adm_login'
+      fullPath: '/adm_login'
+      preLoaderRoute: typeof Adm_loginRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/carros/$id': {
-      id: '/carros/$id'
-      path: '/carros/$id'
-      fullPath: '/carros/$id'
-      preLoaderRoute: typeof CarrosIdRouteImport
+    '/aplicativo': {
+      id: '/aplicativo'
+      path: '/aplicativo'
+      fullPath: '/aplicativo'
+      preLoaderRoute: typeof AplicativoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/assinatura': {
+      id: '/assinatura'
+      path: '/assinatura'
+      fullPath: '/assinatura'
+      preLoaderRoute: typeof AssinaturaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/como-funciona': {
+      id: '/como-funciona'
+      path: '/como-funciona'
+      fullPath: '/como-funciona'
+      preLoaderRoute: typeof ComoFuncionaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diaria': {
+      id: '/diaria'
+      path: '/diaria'
+      fullPath: '/diaria'
+      preLoaderRoute: typeof DiariaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/frota': {
+      id: '/frota'
+      path: '/frota'
+      fullPath: '/frota'
+      preLoaderRoute: typeof FrotaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mensal': {
+      id: '/mensal'
+      path: '/mensal'
+      fullPath: '/mensal'
+      preLoaderRoute: typeof MensalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin': {
@@ -292,18 +285,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
-    '/_authenticated/admin_/propostas': {
-      id: '/_authenticated/admin_/propostas'
-      path: '/admin/propostas'
-      fullPath: '/admin/propostas'
-      preLoaderRoute: typeof AuthenticatedAdminPropostasRouteImport
-      parentRoute: typeof AuthenticatedRouteRoute
+    '/carros/$id': {
+      id: '/carros/$id'
+      path: '/carros/$id'
+      fullPath: '/carros/$id'
+      preLoaderRoute: typeof CarrosIdRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/_authenticated/admin_/cidades': {
       id: '/_authenticated/admin_/cidades'
       path: '/admin/cidades'
       fullPath: '/admin/cidades'
       preLoaderRoute: typeof AuthenticatedAdminCidadesRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/admin_/propostas': {
+      id: '/_authenticated/admin_/propostas'
+      path: '/admin/propostas'
+      fullPath: '/admin/propostas'
+      preLoaderRoute: typeof AuthenticatedAdminPropostasRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
   }
